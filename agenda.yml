@@ -1,0 +1,38 @@
+name: Weekly Agenda
+description: Agenda für das wöchentliche Meeting
+title: "Weekly – KW "
+labels: ["weekly"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## So funktioniert's
+        Jeder trägt seine Themen **als Kommentar** unter diesem Issue ein, bitte im Format unten.
+        Deadline: Tag vor dem Meeting, 18 Uhr.
+
+        **Format für Kommentare:**
+        - **Thema:** …
+        - **Ziel:** Info / Diskussion / Entscheidung
+        - **Zeitbedarf:** 5 / 10 / 15 Min
+        - **Kontext/Links:** …
+  - type: input
+    id: datum
+    attributes:
+      label: Datum des Meetings
+      placeholder: "z. B. 17.12.2026"
+    validations:
+      required: true
+  - type: textarea
+    id: fixpunkte
+    attributes:
+      label: Feste Punkte
+      value: |
+        1. Rückblick: Action Items der letzten Woche
+        2. Status-Updates
+        3. Eingereichte Themen (siehe Kommentare)
+        4. Neue Action Items
+  - type: textarea
+    id: protokoll
+    attributes:
+      label: Protokoll / Entscheidungen
+      description: Wird während oder nach dem Meeting ausgefüllt
