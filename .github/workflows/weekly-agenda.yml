@@ -1,0 +1,40 @@
+name: Weekly-Agenda
+
+on:
+  schedule:
+    # Mo + Do um 16:30 UTC = 17:30 Uhr deutscher Winterzeit
+    # (Sommerzeit: "30 15 * * 1,4")
+    - cron: "30 16 * * 1,4"
+  workflow_dispatch:   # zusätzlich: manueller Start per Button
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  agenda:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Label sicherstellen
+        run: gh label create weekly --color 0E8A16 --description "Weekly-Agenda" --force
+
+      - name: Altes Weekly schließen
+        run: |
+          gh issue list --label weekly --state open --json number --jq '.[].number' \
+            | xargs -r -n1 gh issue close --comment "Weekly abgeschlossen ✅"
+
+      - name: Nächstes Weekly anlegen
+        run: |
+          export TZ=Europe/Berlin
+          if [ "$(date +%u)" -lt 4 ]; then
+            NEXT=$(date -d "next thursday" +%Y-%m-%d); TAG="Do"
+          else
+            NEXT=$(date -d "next monday" +%Y-%m-%d);   TAG="Mo"
+          fi
+          TITEL="Weekly $TAG $(date -d "$NEXT" +%d.%m.%Y) · 16–17 Uhr"
+          gh issue create --title "$TITEL" --label weekly --body-file .github/weekly-agenda.md
