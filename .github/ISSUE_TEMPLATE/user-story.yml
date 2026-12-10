@@ -1,0 +1,39 @@
+name: User Story
+description: Neue User Story für das Product Backlog anlegen
+projects: ["cali-cmyk/5"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Titel:** Kurz und aussagekräftig, z. B. „Lernpartner:innen nach Fach filtern“.
+
+        **Status, Priority und Size** werden nach dem Anlegen im [Project Board](https://github.com/users/cali-cmyk/projects/5) gesetzt, nicht hier im Text.
+        Bitte außerdem eine verantwortliche Person als **Assignee** eintragen.
+
+  - type: textarea
+    id: story
+    attributes:
+      label: User Story
+      description: "Format: Als [Rolle] möchte ich [Funktion], um [Nutzen] zu erreichen."
+      placeholder: Als Studierende:r möchte ich …, um … zu erreichen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: akzeptanzkriterien
+    attributes:
+      label: Akzeptanzkriterien
+      description: Prüfbare Bedingungen, wann die Story erfüllt ist.
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: notizen
+    attributes:
+      label: Notizen
+      description: Optional, z. B. Quelle der Idee (Interview, Review-Feedback), offene Fragen, Skizzen.
+    validations:
+      required: false
