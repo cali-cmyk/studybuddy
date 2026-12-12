@@ -90,8 +90,6 @@ wenn er Zeit für Organisation, No-Shows oder Zahlungserinnerungen verliert.
 
 ## Empathy Map
 
-Abgeleitet aus dieser Persona. Die Inhalte sind Hypothesen
-und noch nicht durch Interviews validiert. Bearbeitbar in draw.io bzw. mit der VS-Code-Extension
-„Draw.io Integration“.
+Abgeleitet aus dieser Persona.
 
 ![Empathy Map Nachhilfelehrer:in](p-002-tutor-jonas-empathy-map.drawio.svg)
