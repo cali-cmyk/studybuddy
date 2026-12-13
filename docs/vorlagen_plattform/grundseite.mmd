@@ -1,0 +1,30 @@
+flowchart TD
+    A([Start: Buddy Study öffnen]) --> B{Bereits registriert?}
+    B -- Ja --> C[Login]
+    B -- Nein --> D[Registrierung]
+
+    D --> D1[E-Mail & Passwort eingeben]
+    D1 --> D2[E-Mail-Adresse bestätigen]
+    D2 --> E[Profil erstellen]
+
+    E --> E1[Name & Profilbild hinzufügen]
+    E1 --> F[Hochschule auswählen]
+    F --> G[Studiengang auswählen]
+    G --> H[Semester auswählen]
+    H --> I[Optional: Interessen / Lernziele angeben]
+    I --> J{Angaben vollständig?}
+
+    J -- Nein --> E
+    J -- Ja --> K[Profil speichern]
+    C --> L
+    K --> L[Dashboard]
+
+    L --> M[Lernpartner finden]
+    L --> N[Profil bearbeiten]
+    L --> O[Lerngruppen ansehen]
+
+    N --> E
+
+    style A fill:#4CAF50,color:#fff
+    style L fill:#2196F3,color:#fff
+    style K fill:#FF9800,color:#fff
