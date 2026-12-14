@@ -6,6 +6,14 @@ on:
     - cron: "30 16 * * 1,4"   # Mo + Do 17:30 → neues Issue + neuer Discord-Forumsbeitrag
     - cron: "0 13 * * 1,4"    # Mo + Do 14:00 → Erinnerung im Forumsbeitrag
   workflow_dispatch:
+    inputs:
+      aktion:
+        description: "Was soll laufen?"
+        type: choice
+        options:
+          - agenda
+          - erinnerung
+        default: agenda
 
 permissions:
   issues: write
@@ -18,7 +26,7 @@ env:
 
 jobs:
   agenda:
-    if: github.event.schedule != '0 13 * * 1,4'
+    if: github.event.schedule == '30 16 * * 1,4' || (github.event_name == 'workflow_dispatch' && inputs.aktion == 'agenda')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -56,7 +64,7 @@ jobs:
           gh issue edit "$URL" --body-file /tmp/body.md
 
   erinnerung:
-    if: github.event.schedule == '0 13 * * 1,4'
+    if: github.event.schedule == '0 13 * * 1,4' || (github.event_name == 'workflow_dispatch' && inputs.aktion == 'erinnerung')
     runs-on: ubuntu-latest
     steps:
       - name: Discord-Erinnerung
