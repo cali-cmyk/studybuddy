@@ -3,8 +3,8 @@ name: Weekly-Agenda
 on:
   schedule:
     # Zeiten in UTC (Winterzeit: Berlin = UTC+1; Sommerzeit jeweils 1 Std. früher eintragen)
-    - cron: "30 16 * * 1,4"   # Mo + Do 17:30 → neues Issue + Discord-Info
-    - cron: "0 13 * * 1,4"    # Mo + Do 14:00 → Discord-Erinnerung
+    - cron: "30 16 * * 1,4"   # Mo + Do 17:30 → neues Issue + neuer Discord-Forumsbeitrag
+    - cron: "0 13 * * 1,4"    # Mo + Do 14:00 → Erinnerung im Forumsbeitrag
   workflow_dispatch:
 
 permissions:
@@ -46,8 +46,14 @@ jobs:
           MSG="📋 **Agenda fürs Weekly am $TAG, $DATUM (16–17 Uhr) ist offen!**
           Themen bitte bis $TAG 15 Uhr als Kommentar eintragen:
           $URL"
-          jq -n --arg c "$MSG" '{content: $c}' \
-            | curl -sS --fail-with-body -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"
+          # Forum-Kanal: jedes Weekly bekommt einen eigenen Beitrag (Thread)
+          RESP=$(jq -n --arg c "$MSG" --arg t "Weekly $TAG $DATUM" '{content: $c, thread_name: $t}' \
+            | curl -sS --fail-with-body -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK?wait=true")
+          THREAD_ID=$(echo "$RESP" | jq -r '.channel_id')
+
+          # Thread-ID unsichtbar im Issue merken, damit die Erinnerung im selben Thread landet
+          { cat .github/weekly-agenda.md; printf '\n<!-- discord-thread:%s -->\n' "$THREAD_ID"; } > /tmp/body.md
+          gh issue edit "$URL" --body-file /tmp/body.md
 
   erinnerung:
     if: github.event.schedule == '0 13 * * 1,4'
@@ -55,9 +61,19 @@ jobs:
     steps:
       - name: Discord-Erinnerung
         run: |
-          URL=$(gh issue list --label weekly --state open --limit 1 --json url --jq '.[0].url')
+          ISSUE=$(gh issue list --label weekly --state open --limit 1 --json url,body)
+          URL=$(echo "$ISSUE" | jq -r '.[0].url // empty')
           [ -z "$URL" ] && exit 0
+          THREAD_ID=$(echo "$ISSUE" | jq -r '.[0].body' | grep -oP 'discord-thread:\K[0-9]+' || true)
+
           MSG="⏰ **Heute 16 Uhr Weekly!** Noch Themen? Bis 15 Uhr hier eintragen:
           $URL"
-          jq -n --arg c "$MSG" '{content: $c}' \
-            | curl -sS --fail-with-body -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"
+          if [ -n "$THREAD_ID" ]; then
+            # in den bestehenden Weekly-Thread posten
+            jq -n --arg c "$MSG" '{content: $c}' \
+              | curl -sS --fail-with-body -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK?thread_id=$THREAD_ID"
+          else
+            # Fallback: eigenen Beitrag im Forum anlegen
+            jq -n --arg c "$MSG" '{content: $c, thread_name: "Erinnerung: Weekly heute 16 Uhr"}' \
+              | curl -sS --fail-with-body -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"
+          fi
