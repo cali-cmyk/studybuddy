@@ -41,13 +41,13 @@ jobs:
           fi
           DATUM=$(date -d "$NEXT" +%d.%m.%Y)
           URL=$(gh issue create --title "Weekly $TAG $DATUM · 16–17 Uhr" \
-                --label weekly --body-file .github/ISSUE_TEMPLATE/weekly-agenda.yml)
+                --label weekly --body-file .github/weekly-agenda.md)
 
           MSG="📋 **Agenda fürs Weekly am $TAG, $DATUM (16–17 Uhr) ist offen!**
           Themen bitte bis $TAG 15 Uhr als Kommentar eintragen:
           $URL"
           jq -n --arg c "$MSG" '{content: $c}' \
-            | curl -sf -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"
+            | curl -sS --fail-with-body -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"
 
   erinnerung:
     if: github.event.schedule == '0 13 * * 1,4'
@@ -60,4 +60,4 @@ jobs:
           MSG="⏰ **Heute 16 Uhr Weekly!** Noch Themen? Bis 15 Uhr hier eintragen:
           $URL"
           jq -n --arg c "$MSG" '{content: $c}' \
-            | curl -sf -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"
+            | curl -sS --fail-with-body -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"
