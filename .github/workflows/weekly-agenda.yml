@@ -41,7 +41,7 @@ jobs:
           fi
           DATUM=$(date -d "$NEXT" +%d.%m.%Y)
           URL=$(gh issue create --title "Weekly $TAG $DATUM · 16–17 Uhr" \
-                --label weekly --body-file .github/weekly-agenda.md)
+                --label weekly --body-file .github/ISSUE_TEMPLATE/weekly-agenda.md)
 
           MSG="📋 **Agenda fürs Weekly am $TAG, $DATUM (16–17 Uhr) ist offen!**
           Themen bitte bis $TAG 15 Uhr als Kommentar eintragen:
