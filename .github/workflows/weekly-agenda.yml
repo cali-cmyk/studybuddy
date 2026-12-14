@@ -2,21 +2,24 @@ name: Weekly-Agenda
 
 on:
   schedule:
-    # Mo + Do um 16:30 UTC = 17:30 Uhr deutscher Winterzeit
-    # (Sommerzeit: "30 15 * * 1,4")
-    - cron: "30 16 * * 1,4"
-  workflow_dispatch:   # zusätzlich: manueller Start per Button
+    # Zeiten in UTC (Winterzeit: Berlin = UTC+1; Sommerzeit jeweils 1 Std. früher eintragen)
+    - cron: "30 16 * * 1,4"   # Mo + Do 17:30 → neues Issue + Discord-Info
+    - cron: "0 13 * * 1,4"    # Mo + Do 14:00 → Discord-Erinnerung
+  workflow_dispatch:
 
 permissions:
   issues: write
   contents: read
 
+env:
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  GH_REPO: ${{ github.repository }}
+  DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+
 jobs:
   agenda:
+    if: github.event.schedule != '0 13 * * 1,4'
     runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
 
@@ -28,13 +31,33 @@ jobs:
           gh issue list --label weekly --state open --json number --jq '.[].number' \
             | xargs -r -n1 gh issue close --comment "Weekly abgeschlossen ✅"
 
-      - name: Nächstes Weekly anlegen
+      - name: Neues Weekly anlegen + Discord
         run: |
           export TZ=Europe/Berlin
           if [ "$(date +%u)" -lt 4 ]; then
-            NEXT=$(date -d "next thursday" +%Y-%m-%d); TAG="Do"
+            NEXT=$(date -d "next thursday" +%Y-%m-%d); TAG="Donnerstag"
           else
-            NEXT=$(date -d "next monday" +%Y-%m-%d);   TAG="Mo"
+            NEXT=$(date -d "next monday" +%Y-%m-%d);   TAG="Montag"
           fi
-          TITEL="Weekly $TAG $(date -d "$NEXT" +%d.%m.%Y) · 16–17 Uhr"
-          gh issue create --title "$TITEL" --label weekly --body-file .github/weekly-agenda.md
+          DATUM=$(date -d "$NEXT" +%d.%m.%Y)
+          URL=$(gh issue create --title "Weekly $TAG $DATUM · 16–17 Uhr" \
+                --label weekly --body-file .github/weekly-agenda.md)
+
+          MSG="📋 **Agenda fürs Weekly am $TAG, $DATUM (16–17 Uhr) ist offen!**
+          Themen bitte bis $TAG 15 Uhr als Kommentar eintragen:
+          $URL"
+          jq -n --arg c "$MSG" '{content: $c}' \
+            | curl -sf -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"
+
+  erinnerung:
+    if: github.event.schedule == '0 13 * * 1,4'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Discord-Erinnerung
+        run: |
+          URL=$(gh issue list --label weekly --state open --limit 1 --json url --jq '.[0].url')
+          [ -z "$URL" ] && exit 0
+          MSG="⏰ **Heute 16 Uhr Weekly!** Noch Themen? Bis 15 Uhr hier eintragen:
+          $URL"
+          jq -n --arg c "$MSG" '{content: $c}' \
+            | curl -sf -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK"
