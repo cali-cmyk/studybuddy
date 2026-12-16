@@ -43,8 +43,10 @@
 
 ### Tim
 
-### 
-
+### Scrum Master Tasks
+- moderieren der Weeklies und Sprintplannung
+- unterstützen des PO bei Product-Backlog Management
+- generelle Organisationsunterstützung innerhalb des Teams
 
 
 ## Gruppenfortschritte
