@@ -14,6 +14,14 @@
 
 
 ### Patrizia
+#### UX
+- UX Vorlage für BuddySuche Hauptseite
+- UX Vorlage für Profilinhalte und -aufbau
+- UX Vorlage von Lernbuddy suche
+- Ablaufdiagramm Profil erstellen über Mermaid
+
+#### Prüfungsleistung
+- Prüfungsleistung im Blick erhalten und erinnern
 
 #### 
 
