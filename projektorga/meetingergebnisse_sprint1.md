@@ -56,6 +56,11 @@
 
 ## Präsentation
 
+1. Intro + Was hat sich Team intern verbessert
+2. Empathy Maps
+3. Architektur
+4. UX-Designs
+5. Ausblick nächster Sprint + Outro
 
 ## Offene Punkte
 - 
