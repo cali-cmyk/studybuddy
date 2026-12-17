@@ -65,6 +65,9 @@ Workflow & Issue-Template inkl. automatischer Erinnerung über Discord umgesetzt
 
 
 ### Paul
+#### Product Backlog
+- Die User Stories mit den Empathy Maps und den UI/UX-Entwürfen abgeglichen und prüfbare Akzeptanzkriterien ergänzt.
+- Zwei fehlende Schritte als eigene Stories angelegt: Lernbuddy-Gesuch veröffentlichen (#31) und auf eine Anzeige antworten (#32). Die Zu- oder Absage bleibt separat in #17.
 
 #### 
 
