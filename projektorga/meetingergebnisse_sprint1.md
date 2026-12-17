@@ -41,7 +41,7 @@ flowchart LR
 Bewährter Aufbau: Vue.js und Spring Boot wie im vorherigen Projekt, das Team kennt den Stack bereits
 In-Memory-Datenhaltung: keine echte Datenbank nötig, da wir einen klickbaren Prototyp bauen
 
-Neu: State(pinia), damit mehrere Views auf dieselben Seiten zugreifen können (Profil, Filter bei der Suche etc.) 
+Neu: State(pinia), damit mehrere Views auf dieselben Daten zugreifen können (Profil, Filter bei der Suche etc.) 
 
 #### Agenda: 
 
