@@ -8,7 +8,7 @@
 
 
 ### Jan
-Grundarchitektur: 
+#### Grundarchitektur: 
 ```mermaid
 flowchart LR
     U["👩‍🎓 Studierende:r / Nachhilfelehrer:in<br/>(Browser)"]
@@ -42,7 +42,13 @@ Bewährter Aufbau: Vue.js und Spring Boot wie im vorherigen Projekt, das Team ke
 In-Memory-Datenhaltung: keine echte Datenbank nötig, da wir einen klickbaren Prototyp bauen
 
 Neu: State(pinia), damit mehrere Views auf dieselben Seiten zugreifen können (Profil, Filter bei der Suche etc.) 
-#### 
+
+#### Agenda: 
+
+Workflow & Issue-Template inkl. automatischer Erinnerung über Discord umgesetzt. 
+
+<img width="2014" height="964" alt="grafik" src="https://github.com/user-attachments/assets/2a201700-340e-4ed2-b608-39d552a6ca64" />
+
 
 
 ### Patrizia
