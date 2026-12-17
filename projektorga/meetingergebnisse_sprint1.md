@@ -40,7 +40,12 @@
 #### Projektorganisation
 - Organisation innerhalb GitHub-Projekt und Meetingprotokolle festlegen
 
+### Bünyamin
 
+#### Empathy Map
+- Empathy Map erstellt + mit Team durchgesprochen
+- Grundlage für weitere Entscheidungen bzgl. Systemaufbau/ Backend
+  
 ### Tim
 
 ### Scrum Master Tasks
