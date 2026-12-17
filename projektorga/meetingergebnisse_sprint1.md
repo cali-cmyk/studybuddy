@@ -3,13 +3,45 @@
 
 ## Fortschritte (pro Person)
 
-### Bünyamin
 
 ####
 
 
 ### Jan
+Grundarchitektur: 
+```mermaid
+flowchart LR
+    U["👩‍🎓 Studierende:r / Nachhilfelehrer:in<br/>(Browser)"]
 
+    subgraph FE["Frontend · Vue.js"]
+        direction TB
+        V["Views<br/>Dashboard · Suche · Profil · Anzeigen<br/>Anfragen · Termine"]
+        S["State (Pinia)<br/>eingeloggtes Demo-Profil, Filter,<br/>offene Anfragen"]
+        A["API-Service<br/>HTTP-Aufrufe"]
+        V --> S
+        V --> A
+    end
+
+    subgraph BE["Backend · Java / Spring Boot"]
+        direction TB
+        C["REST-Controller<br/>/api/..."]
+        SV["Services<br/>Matching · Anzeigen · Anfragen<br/>Termine · Bewertungen · Lernziel"]
+        R["Repositories"]
+        C --> SV --> R
+    end
+
+    D[("In-Memory-Daten<br/>+ Demo-Datensätze<br/>(Lena, Jonas, …)")]
+
+    U --> V
+    A -- "REST / JSON" --> C
+    R --> D
+```
+
+---
+Bewährter Aufbau: Vue.js und Spring Boot wie im vorherigen Projekt, das Team kennt den Stack bereits
+In-Memory-Datenhaltung: keine echte Datenbank nötig, da wir einen klickbaren Prototyp bauen
+
+Neu: State(pinia), damit mehrere Views auf dieselben Seiten zugreifen können (Profil, Filter bei der Suche etc.) 
 #### 
 
 
