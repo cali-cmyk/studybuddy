@@ -1,11 +1,7 @@
-# Meetingergebnisse Sprint 1 
+# Ergebnisse Sprint 1 
 10.12. - 17.12.26
 
 ## Fortschritte (pro Person)
-
-
-####
-
 
 ### Jan
 #### Grundarchitektur: 
@@ -61,19 +57,16 @@ Workflow & Issue-Template inkl. automatischer Erinnerung über Discord umgesetzt
 #### Prüfungsleistung
 - Prüfungsleistung im Blick erhalten und erinnern
 
-#### 
 
 
 ### Paul
 #### Product Backlog
 - Die User Stories mit den Empathy Maps und den UI/UX-Entwürfen abgeglichen und prüfbare Akzeptanzkriterien ergänzt.
 - Zwei fehlende Schritte als eigene Stories angelegt: Lernbuddy-Gesuch veröffentlichen (#31) und auf eine Anzeige antworten (#32). Die Zu- oder Absage bleibt separat in #17.
-
-#### 
+ 
 
 
 ### Tabea
-
 #### Empathy Map
 - Empathy Map erstellt + mit Team durchgesprochen
 - Grundlage für weitere Entscheidungen bzgl. Systemaufbau/ Frontend
@@ -82,13 +75,11 @@ Workflow & Issue-Template inkl. automatischer Erinnerung über Discord umgesetzt
 - Organisation innerhalb GitHub-Projekt und Meetingprotokolle festlegen
 
 ### Bünyamin
-
 #### Empathy Map
 - Empathy Map erstellt + mit Team durchgesprochen
 - Grundlage für weitere Entscheidungen bzgl. Systemaufbau/ Backend
   
 ### Tim
-
 ### Scrum Master Tasks
 - moderieren der Weeklies und Sprintplannung
 - unterstützen des PO bei Product-Backlog Management
@@ -101,7 +92,6 @@ Workflow & Issue-Template inkl. automatischer Erinnerung über Discord umgesetzt
 
 
 ## Präsentation
-
 1. Intro + Was hat sich Team intern verbessert
 2. Empathy Maps
 3. Architektur
@@ -109,7 +99,4 @@ Workflow & Issue-Template inkl. automatischer Erinnerung über Discord umgesetzt
 5. Ausblick nächster Sprint + Outro
 
 ## Offene Punkte
-- 
-
-
-## Nächste Schritte
+-

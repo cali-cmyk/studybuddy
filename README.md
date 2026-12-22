@@ -6,7 +6,7 @@ Studierende der HNU finden über Study Buddy passende Lernpartner:innen, z. B. n
 Semester, Fach und verfügbaren Zeiten. Studierende aus höheren Semestern können dort Nachhilfe anbieten.
 
 Studienprojekt im Modul *Customer Centricity und Agile Management* (DEM5), Hochschule Neu-Ulm
-Projektzeitraum: 10.12.2026 – 12.01.2027 · Endpräsentation: 12.01.2027
+Projektzeitraum: 10.12.2026 – 14.01.2027 · Endpräsentation: 14.01.2027
 
 ---
 
@@ -20,7 +20,7 @@ Projektzeitraum: 10.12.2026 – 12.01.2027 · Endpräsentation: 12.01.2027
 
 ## Product Goal
 
-> Bis zum 12.01.2027 liegt ein klickbarer Prototyp vor, mit dem HNU-Studierende ein Profil anlegen,
+> Bis zum 14.01.2027 liegt ein klickbarer Prototyp vor, mit dem HNU-Studierende ein Profil anlegen,
 > passende Lernpartner:innen finden und Nachhilfeangebote entdecken können. Der Prototyp ist mit
 > echten Nutzer:innen getestet.
 

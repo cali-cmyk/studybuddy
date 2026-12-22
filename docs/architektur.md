@@ -1,7 +1,7 @@
 # Study Buddy – Grundarchitektur
 
 > Das digitale schwarze Brett zum gemeinsamen Lernen an der Hochschule Neu-Ulm
-> Studienprojekt DEM5 · Team „Buddy Guards“ · 10.12.2026 – 12.01.2027
+> Studienprojekt DEM5 · Team „Buddy Guards“ · 10.12.2026 – 14.01.2027
 > **Status: Entwurf v2. Abgeleitet aus den User Stories #1–#24 und den Personas P-001 (Lena) / P-002 (Jonas). Abstimmung im Team ausstehend.**
 
 ---
