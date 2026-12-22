@@ -16,15 +16,11 @@ Projektzeitraum: 10.12.2026 – 14.01.2027 · Endpräsentation: 14.01.2027
 > Lernpartner:innen und Nachhilfe zu finden, sodass sie motivierter lernen und ihre Prüfungen
 > erfolgreicher bestehen?
 
-*Status: Entwurf, Bestätigung durch das Team ausstehend*
-
 ## Product Goal
 
 > Bis zum 14.01.2027 liegt ein klickbarer Prototyp vor, mit dem HNU-Studierende ein Profil anlegen,
 > passende Lernpartner:innen finden und Nachhilfeangebote entdecken können. Der Prototyp ist mit
 > echten Nutzer:innen getestet.
-
-*Status: Entwurf, Bestätigung durch den Product Owner ausstehend*
 
 ## Ergebnis
 

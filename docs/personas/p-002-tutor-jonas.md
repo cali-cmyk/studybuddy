@@ -4,7 +4,6 @@
 | Feld | Wert |
 |---|---|
 | **ID** | P-002 |
-| **Status** | Entwurf |
 | **Datum** | 07.12.2026 |
 | **Version** | 1.0 |
 

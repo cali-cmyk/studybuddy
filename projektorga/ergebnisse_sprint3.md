@@ -1,6 +1,8 @@
 # Ergebnisse Sprint 3
 07.01.27 - 14.01.27
 
+## Sprint-Ziel
+
 ## Gruppenfortschritte
 
 ## Präsentation
@@ -23,5 +25,6 @@
 
 ### Tim
 
+## Retrospektive
 
 ## Mögliche offene Punkte
