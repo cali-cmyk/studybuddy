@@ -4,7 +4,6 @@
 | Feld | Wert |
 |---|---|
 | **ID** | P-001 |
-| **Status** | Entwurf |
 | **Datum** | 07.12.2026 |
 | **Version** | 1.0 |
 
@@ -87,3 +86,9 @@ In der Gruppe und mit festen Terminen ist sie deutlich motivierter.
 - Instagram
 - dm
 - Zara
+
+## Empathy Map
+
+Abgeleitet aus dieser Persona.
+
+![Empathy Map Studentin](p-001-studentin-lena-empathy-map.drawio.svg)

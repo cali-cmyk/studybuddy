@@ -1,6 +1,15 @@
 # Ergebnisse Sprint 1 
 10.12. - 17.12.26
 
+## Sprint-Ziel
+- Personas vervollständigen
+- Empathy Map pro Persona erstellen
+- Erste UX-Vorlagen für alle Seiten erstellen
+- User Stories festlegen und schätzen
+- Wöchentliche Agenda einführen, für weniger Ablenkung in Meetings
+- Timeboxing einführen
+- grobe Architektur festlegen
+
 ## Fortschritte (pro Person)
 
 ### Jan
@@ -89,6 +98,31 @@ Workflow & Issue-Template inkl. automatischer Erinnerung über Discord umgesetzt
 ## Gruppenfortschritte
 - besseres Einhalten + Einschätzen der Meetingzeiten -> Timeboxing
 - Weniger Abschweifen von Themen + Aufgaben -> Agenda strukturiert durchgehen
+
+
+## Retrospektive (s. Flipchart)
+### Liked
+- Dokumentation
+- Gute Kommunikation
+- „Kurze“ und zielgerichtete Termine
+- Agenda
+- Gute Zusammenarbeit
+- Teamzusammenhalt
+- Spaß beim Projekt
+- „I like the team“
+
+### Learned
+- Eine Agenda ist sehr wichtig und hilfreich
+- Zusammenarbeit klappt mit Agenda und Timeboxing besser
+- Bessere Orga = bessere Ergebnisse
+- Strukturierter in die Meetings gehen
+- Es geht auch ohne Stress
+- Für die Zukunft: mehr Zeit nehmen, auch direkt vor dem Meeting
+
+### Lacked
+- Zeitmanagement
+- Anwesenheit bei kurzfristigen Terminen
+- Zeit für Meetings mit allen
 
 
 ## Präsentation
