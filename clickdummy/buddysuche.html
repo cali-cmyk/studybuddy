@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StudyBuddy – Buddysuche</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5/dist/vue.global.prod.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+    <header>
+        StudyBuddy
+        <nav aria-label="Hauptnavigation">
+            <a href="buddysuche.html" aria-current="page">LearnSpace</a>
+            <a href="profil.html">Profil</a>
+        </nav>
+    </header>
+    <main class="breit">
+        <h1>Lernbuddys und Nachhilfe</h1>
+
+        <!-- Story #16: Auf jeder Karte steht als Text, ob das Angebot kostenlos ist oder was es kostet -->
+        <ul class="anzeigen">
+            <li v-for="a in anzeigen" :key="a.id" class="anzeige" :class="{nachhilfe: istNachhilfe(a)}">
+                <span class="art">{{ angebotsart(a) }}</span>
+                <h2 v-if="istNachhilfe(a)">{{ a.titel }}</h2>
+                <dl>
+                    <dt>Profilname</dt><dd><span class="profilname">{{ a.profilname }}</span></dd>
+                    <dt>Fach</dt><dd>{{ a.fach }}</dd>
+                    <dt>Lerndatum</dt><dd>{{ a.datum }}</dd>
+                    <dt>Uhrzeit</dt><dd>{{ a.uhrzeit }}</dd>
+                    <dt>{{ istNachhilfe(a) ? 'Bietet' : 'Sucht' }}</dt><dd>{{ a.text }}</dd>
+                </dl>
+                <!-- Funktion folgt mit Story #32 -->
+                <button type="button" disabled>Antworten</button>
+            </li>
+        </ul>
+    </main>
+    <footer><a href="impressum.html">Impressum</a></footer>
+</div>
+
+<script>
+    // Beispieldaten. preis: Euro pro Stunde, null = kostenloses gegenseitiges Lernen (ohne Titel)
+    const ANZEIGEN = [
+        { id:1, profilname:'Lena', fach:'Statistik', datum:'11.01.2027',
+          uhrzeit:'verhandelbar', text:'Jemanden, der mit mir die Übungsblätter durchgeht.', preis:null },
+        { id:2, titel:'Statistik verständlich erklärt', profilname:'Jonas', fach:'Statistik', datum:'12.01.2027',
+          uhrzeit:'16:00 – 18:00 Uhr', text:'Nachhilfe zu Hypothesentests und Regression.', preis:20 },
+        { id:3, profilname:'Mira', fach:'Wirtschaftsenglisch', datum:'13.01.2027',
+          uhrzeit:'15:00 Uhr', text:'Jemanden, um Präsentationen zu üben.', preis:null },
+        { id:4, titel:'Java von Grund auf', profilname:'Jonas', fach:'Programmierung', datum:'15.01.2027',
+          uhrzeit:'12:00 – 14:00 Uhr', text:'Nachhilfe für den Einstieg in Java.', preis:25 }
+    ];
+
+    Vue.createApp({
+        data: () => ({ anzeigen: ANZEIGEN }),
+        methods: {
+            istNachhilfe: a => a.preis !== null,
+            angebotsart(a) { return this.istNachhilfe(a) ? `${a.preis} €/h · Nachhilfe` : 'Kostenlos · Lernbuddy'; }
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>

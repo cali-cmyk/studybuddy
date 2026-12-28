@@ -1,0 +1,71 @@
+/* Gemeinsame Styles für alle Seiten des Clickdummys (Farben aus docs/vorlagen_plattform) */
+:root {
+    --blau:#0071c1; --mittel:#4f95d9; --hell:#dceaf7; --text:#17607f; --rand:#0b2a3a;
+    --gruen:#92d050; --gruen-rand:#2b5a12; --gruen-text:#1f450b; --gruen-dunkel:#0a7a3b;
+}
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,sans-serif; background:#f3f8fd; color:var(--text); }
+
+/* Kopfzeile mit Navigation */
+header { background:var(--blau); color:#fff; padding:18px 32px; font-size:1.8rem;
+    display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+nav { display:flex; gap:12px; font-size:1rem; }
+nav a { padding:8px 18px; border-radius:10px; background:var(--mittel); color:#fff; text-decoration:none; }
+nav a[aria-current=page] { background:var(--hell); color:var(--text); }
+
+main { max-width:640px; margin:24px auto; padding:0 16px; }
+main.breit { max-width:1200px; }
+
+/* Buttons */
+button, .upload { font:inherit; cursor:pointer; border:1px solid var(--blau); border-radius:10px;
+    padding:8px 18px; background:var(--hell); color:var(--text); }
+button.aktiv { background:var(--blau); color:#fff; }
+button:disabled { opacity:.4; cursor:default; }
+
+/* Anzeigenkarten: blau = Lernbuddy, grün = Nachhilfe */
+.anzeigen { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:36px 24px;
+    list-style:none; margin:24px 0 48px; padding:0; }
+.anzeige { position:relative; display:flex; flex-direction:column; padding:20px;
+    background:var(--hell); border:2px solid var(--blau); }
+.anzeige::after { content:""; position:absolute; top:100%; left:48px;
+    border:18px solid transparent; border-top-color:var(--blau); border-bottom:0; }
+.anzeige h2 { margin:12px -20px 0; padding:0 20px 6px; font-size:1.2rem; border-bottom:2px solid var(--gruen-rand); }
+.anzeige dl { display:grid; grid-template-columns:max-content 1fr; gap:6px 12px; align-items:baseline; margin:12px 0 16px; }
+.anzeige dt { font-weight:600; }
+.anzeige dd { margin:0; }
+.anzeige button { margin-top:auto; align-self:flex-end; }
+.anzeige button, .profilname { background:var(--text); border:2px solid var(--rand); color:#fff; opacity:1; }
+.profilname { display:inline-block; padding:2px 14px; border-radius:8px; }
+.art { align-self:flex-start; padding:4px 12px; border-radius:20px; background:#fff;
+    border:1px solid currentColor; font-weight:700; }
+.anzeige.nachhilfe { background:var(--gruen); border-color:var(--gruen-rand); color:var(--gruen-text); }
+.anzeige.nachhilfe::after { border-top-color:var(--gruen-rand); }
+.anzeige.nachhilfe button, .nachhilfe .profilname { background:var(--gruen-dunkel); border-color:var(--gruen-rand); }
+
+/* Karte und Umschalter */
+.card { background:#fff; border-radius:20px; padding:28px; box-shadow:0 4px 18px #0071c11f; }
+.tabs { display:flex; justify-content:flex-end; gap:8px; }
+.center { text-align:center; }
+
+/* Formulare */
+label, legend { display:block; font-weight:600; margin:16px 0 6px; }
+input[type=text], select, textarea { width:100%; font:inherit; padding:10px 12px;
+    border:2px solid var(--hell); border-radius:10px; }
+input:focus, select:focus, textarea:focus { outline:none; border-color:var(--blau); }
+fieldset { border:0; margin:0; padding:0; }
+.check { display:inline-flex; gap:6px; margin-right:20px; }
+.row { display:flex; gap:8px; }
+.aktionen { display:flex; gap:8px; margin-top:24px; }
+.fehler { color:#b00020; }
+.erfolg { background:var(--hell); padding:10px; border-radius:10px; }
+
+/* Profilfoto und Chips */
+.foto { width:140px; height:140px; margin:8px auto; border-radius:32px; background:var(--hell);
+    border:2px solid var(--blau); display:grid; place-items:center; overflow:hidden; }
+.foto img { width:100%; height:100%; object-fit:cover; }
+.chip { display:inline-block; background:var(--hell); border-radius:20px; padding:4px 12px; margin:0 6px 6px 0; }
+.chip button { border:0; padding:0 0 0 8px; background:none; }
+
+/* Fußzeile */
+footer { padding:0 32px 24px; text-align:right; }
+footer a { color:var(--text); font-size:1.1rem; }

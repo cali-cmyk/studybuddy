@@ -5,39 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>StudyBuddy – Profil</title>
     <script src="https://cdn.jsdelivr.net/npm/vue@3.5/dist/vue.global.prod.js"></script>
-    <style>
-        :root { --blau:#0071c1; --mittel:#4f95d9; --hell:#dceaf7; --text:#17607f; }
-        * { box-sizing:border-box; }
-        body { margin:0; font-family:system-ui,sans-serif; background:#f3f8fd; color:var(--text); }
-        header { background:var(--blau); color:#fff; padding:18px 32px; font-size:1.8rem; }
-        main { max-width:640px; margin:24px auto; padding:0 16px; }
-        .card { background:#fff; border-radius:20px; padding:28px; box-shadow:0 4px 18px #0071c11f; }
-        .tabs { display:flex; justify-content:flex-end; gap:8px; }
-        button, .upload { font:inherit; cursor:pointer; border:1px solid var(--blau); border-radius:10px;
-            padding:8px 18px; background:var(--hell); color:var(--text); }
-        button.aktiv { background:var(--blau); color:#fff; }
-        button:disabled { opacity:.4; cursor:default; }
-        label, legend { display:block; font-weight:600; margin:16px 0 6px; }
-        input[type=text], select, textarea { width:100%; font:inherit; padding:10px 12px;
-            border:2px solid var(--hell); border-radius:10px; }
-        input:focus, select:focus, textarea:focus { outline:none; border-color:var(--blau); }
-        fieldset { border:0; margin:0; padding:0; }
-        .foto { width:140px; height:140px; margin:8px auto; border-radius:32px; background:var(--hell);
-            border:2px solid var(--blau); display:grid; place-items:center; overflow:hidden; }
-        .foto img { width:100%; height:100%; object-fit:cover; }
-        .center { text-align:center; }
-        .check { display:inline-flex; gap:6px; margin-right:20px; }
-        .chip { display:inline-block; background:var(--hell); border-radius:20px; padding:4px 12px; margin:0 6px 6px 0; }
-        .chip button { border:0; padding:0 0 0 8px; background:none; }
-        .row { display:flex; gap:8px; }
-        .fehler { color:#b00020; }
-        .erfolg { background:var(--hell); padding:10px; border-radius:10px; }
-        .aktionen { display:flex; gap:8px; margin-top:24px; }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div id="app">
-    <header>StudyBuddy</header>
+    <header>
+        StudyBuddy
+        <nav aria-label="Hauptnavigation">
+            <a href="buddysuche.html">LearnSpace</a>
+            <a href="profil.html" aria-current="page">Profil</a>
+        </nav>
+    </header>
     <main>
         <p>StudyBuddy Nr.: <u>SB-000123</u></p>
         <div class="tabs">
