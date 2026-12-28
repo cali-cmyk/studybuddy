@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>StudyBuddy – Profil</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5/dist/vue.global.prod.js"></script>
+    <style>
+        :root { --blau:#0071c1; --mittel:#4f95d9; --hell:#dceaf7; --text:#17607f; }
+        * { box-sizing:border-box; }
+        body { margin:0; font-family:system-ui,sans-serif; background:#f3f8fd; color:var(--text); }
+        header { background:var(--blau); color:#fff; padding:18px 32px; font-size:1.8rem; }
+        main { max-width:640px; margin:24px auto; padding:0 16px; }
+        .card { background:#fff; border-radius:20px; padding:28px; box-shadow:0 4px 18px #0071c11f; }
+        .tabs { display:flex; justify-content:flex-end; gap:8px; }
+        button, .upload { font:inherit; cursor:pointer; border:1px solid var(--blau); border-radius:10px;
+            padding:8px 18px; background:var(--hell); color:var(--text); }
+        button.aktiv { background:var(--blau); color:#fff; }
+        button:disabled { opacity:.4; cursor:default; }
+        label, legend { display:block; font-weight:600; margin:16px 0 6px; }
+        input[type=text], select, textarea { width:100%; font:inherit; padding:10px 12px;
+            border:2px solid var(--hell); border-radius:10px; }
+        input:focus, select:focus, textarea:focus { outline:none; border-color:var(--blau); }
+        fieldset { border:0; margin:0; padding:0; }
+        .foto { width:140px; height:140px; margin:8px auto; border-radius:32px; background:var(--hell);
+            border:2px solid var(--blau); display:grid; place-items:center; overflow:hidden; }
+        .foto img { width:100%; height:100%; object-fit:cover; }
+        .center { text-align:center; }
+        .check { display:inline-flex; gap:6px; margin-right:20px; }
+        .chip { display:inline-block; background:var(--hell); border-radius:20px; padding:4px 12px; margin:0 6px 6px 0; }
+        .chip button { border:0; padding:0 0 0 8px; background:none; }
+        .row { display:flex; gap:8px; }
+        .fehler { color:#b00020; }
+        .erfolg { background:var(--hell); padding:10px; border-radius:10px; }
+        .aktionen { display:flex; gap:8px; margin-top:24px; }
+    </style>
+</head>
+<body>
+<div id="app">
+    <header>StudyBuddy</header>
+    <main>
+        <p>StudyBuddy Nr.: <u>SB-000123</u></p>
+        <div class="tabs">
+            <button :class="{aktiv: modus==='edit'}" @click="modus='edit'">Bearbeiten</button>
+            <button :class="{aktiv: modus==='view'}" :disabled="!gespeichert" @click="modus='view'">Ansicht</button>
+        </div>
+
+        <h2>Hallo {{ form.name || 'du' }} :)</h2>
+        <p v-if="meldung" class="erfolg">{{ meldung }}</p>
+
+        <!-- Profil erstellen / bearbeiten -->
+        <form v-if="modus==='edit'" class="card" @submit.prevent="speichern">
+            <div class="center">
+                <div class="foto">
+                    <img v-if="form.foto" :src="form.foto" alt="Profilfoto">
+                    <span v-else>Foto</span>
+                </div>
+                <label class="upload" style="display:inline-block">
+                    Foto wählen
+                    <input type="file" accept="image/*" hidden @change="fotoWaehlen">
+                </label>
+            </div>
+
+            <label for="name">Vorname *</label>
+            <input id="name" type="text" v-model.trim="form.name">
+
+            <label for="hs">Hochschule *</label>
+            <input id="hs" type="text" v-model.trim="form.hochschule">
+
+            <label for="sg">Studiengang *</label>
+            <input id="sg" type="text" v-model.trim="form.studiengang">
+
+            <label for="sem">Semester *</label>
+            <select id="sem" v-model="form.semester">
+                <option value="">Bitte wählen</option>
+                <option v-for="n in 12" :value="n">{{ n }}. Semester</option>
+            </select>
+
+            <fieldset>
+                <legend>Study/Teach *</legend>
+                <label class="check"><input type="checkbox" v-model="form.study"> Study (gemeinsam lernen)</label>
+                <label class="check"><input type="checkbox" v-model="form.teach"> Teach (Nachhilfe geben)</label>
+            </fieldset>
+
+            <template v-if="form.study">
+                <label>Lernfächer *</label>
+                <tag-input v-model="form.lernfaecher" placeholder="z. B. Mathematik"></tag-input>
+            </template>
+
+            <template v-if="form.teach">
+                <label>Nachhilfe: Fächer und Themen *</label>
+                <tag-input v-model="form.nachhilfe" placeholder="z. B. Statistik: Regression"></tag-input>
+            </template>
+
+            <label>Interessen</label>
+            <tag-input v-model="form.interessen" placeholder="z. B. Programmieren"></tag-input>
+
+            <label for="ziele">Lernziele</label>
+            <textarea id="ziele" rows="3" v-model.trim="form.ziele"></textarea>
+
+            <ul v-if="fehler.length" class="fehler">
+                <li v-for="f in fehler">{{ f }}</li>
+            </ul>
+
+            <div class="aktionen">
+                <button type="submit" class="aktiv">Speichern</button>
+                <button type="button" @click="abbrechen">Abbrechen</button>
+            </div>
+        </form>
+
+        <!-- So sehen andere das Profil -->
+        <section v-else class="card">
+            <div class="foto">
+                <img v-if="gespeichert.foto" :src="gespeichert.foto" alt="Profilfoto">
+                <span v-else>Foto</span>
+            </div>
+            <h3 class="center">{{ gespeichert.name }}</h3>
+            <p class="center">{{ gespeichert.studiengang }} · {{ gespeichert.semester }}. Semester<br>{{ gespeichert.hochschule }}</p>
+            <template v-for="g in gruppen">
+                <div v-if="g.werte.length">
+                    <h4>{{ g.titel }}</h4>
+                    <span class="chip" v-for="w in g.werte">{{ w }}</span>
+                </div>
+            </template>
+            <template v-if="gespeichert.ziele">
+                <h4>Lernziele</h4>
+                <p>{{ gespeichert.ziele }}</p>
+            </template>
+        </section>
+    </main>
+</div>
+
+<script>
+    const { createApp } = Vue;
+
+    const leer = () => ({
+        foto:'', name:'', hochschule:'', studiengang:'', semester:'',
+        study:true, teach:false, lernfaecher:[], nachhilfe:[], interessen:[], ziele:''
+    });
+    const kopie = o => JSON.parse(JSON.stringify(o));
+
+    const TagInput = {
+        props: ['modelValue', 'placeholder'],
+        emits: ['update:modelValue'],
+        data: () => ({ neu:'' }),
+        methods: {
+            add() {
+                const w = this.neu.trim();
+                if (w && !this.modelValue.includes(w)) this.$emit('update:modelValue', [...this.modelValue, w]);
+                this.neu = '';
+            },
+            remove(w) { this.$emit('update:modelValue', this.modelValue.filter(x => x !== w)); }
+        },
+        template: `
+          <div>
+      <span class="chip" v-for="w in modelValue" :key="w">{{ w }}
+        <button type="button" @click="remove(w)" :aria-label="w + ' entfernen'">×</button>
+      </span>
+            <div class="row">
+              <input type="text" v-model="neu" :placeholder="placeholder" @keydown.enter.prevent="add" @blur="add">
+              <button type="button" @click="add">+</button>
+            </div>
+          </div>`
+    };
+
+    createApp({
+        components: { TagInput },
+        data: () => ({ modus:'edit', form:leer(), gespeichert:null, fehler:[], meldung:'' }),
+        computed: {
+            gruppen() {
+                const p = this.gespeichert;
+                return [
+                    { titel:'Lernfächer', werte: p.study ? p.lernfaecher : [] },
+                    { titel:'Bietet Nachhilfe in', werte: p.teach ? p.nachhilfe : [] },
+                    { titel:'Interessen', werte: p.interessen }
+                ];
+            }
+        },
+        methods: {
+            fotoWaehlen(e) {
+                const datei = e.target.files[0];
+                if (datei) this.form.foto = URL.createObjectURL(datei);
+            },
+            speichern() {
+                const f = this.form;
+                this.fehler = [
+                    !f.name && 'Bitte Vornamen angeben.',
+                    !f.hochschule && 'Bitte Hochschule angeben.',
+                    !f.studiengang && 'Bitte Studiengang angeben.',
+                    !f.semester && 'Bitte Semester wählen.',
+                    !f.study && !f.teach && 'Bitte Study oder Teach wählen.',
+                    f.study && !f.lernfaecher.length && 'Bitte mindestens ein Lernfach angeben.',
+                    f.teach && !f.nachhilfe.length && 'Bitte mindestens ein Nachhilfefach angeben.'
+                ].filter(Boolean);
+                if (this.fehler.length) return;
+                this.gespeichert = kopie(f);
+                this.meldung = 'Profil gespeichert.';
+                this.modus = 'view';
+            },
+            abbrechen() {
+                this.form = this.gespeichert ? kopie(this.gespeichert) : leer();
+                this.fehler = [];
+                this.meldung = '';
+                if (this.gespeichert) this.modus = 'view';
+            }
+        }
+    }).mount('#app');
+</script>
+</body>
+</html>
