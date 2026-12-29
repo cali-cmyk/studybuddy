@@ -19,14 +19,58 @@
     <main class="breit">
         <h1>Lernbuddys und Nachhilfe</h1>
 
+        <!-- Story #8: Suche nach Fach und Thema · Story #3: kombinierbare Filter -->
+        <form class="card suche" role="search" @submit.prevent>
+            <label for="suchbegriff">Suche</label>
+            <input id="suchbegriff" type="search" v-model="suchbegriff" placeholder="Fach oder Thema, z. B. Statistik">
+            <div class="filter">
+                <div>
+                    <label for="fach">Fach/Modul</label>
+                    <select id="fach" v-model="filter.fach">
+                        <option value="">Alle</option>
+                        <option v-for="f in auswahl('fach')" :value="f">{{ f }}</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="format">Lernformat</label>
+                    <select id="format" v-model="filter.format">
+                        <option value="">Alle</option>
+                        <option>Online</option>
+                        <option>Vor Ort</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="studiengang">Studiengang</label>
+                    <select id="studiengang" v-model="filter.studiengang">
+                        <option value="">Alle</option>
+                        <option v-for="s in auswahl('studiengang')" :value="s">{{ s }}</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="semester">Semester</label>
+                    <select id="semester" v-model="filter.semester">
+                        <option value="">Alle</option>
+                        <option v-for="n in auswahl('semester')" :value="n">{{ n }}. Semester</option>
+                    </select>
+                </div>
+            </div>
+            <div class="aktionen">
+                <button type="button" :disabled="!filterAktiv" @click="zuruecksetzen">Zurücksetzen</button>
+            </div>
+        </form>
+
+        <p role="status" :class="{'keine-treffer': !treffer.length}">{{ trefferText }}</p>
+
         <!-- Story #16: Auf jeder Karte steht als Text, ob das Angebot kostenlos ist oder was es kostet -->
         <ul class="anzeigen">
-            <li v-for="a in anzeigen" :key="a.id" class="anzeige" :class="{nachhilfe: istNachhilfe(a)}">
+            <li v-for="a in treffer" :key="a.id" class="anzeige" :class="{nachhilfe: istNachhilfe(a)}">
                 <span class="art">{{ angebotsart(a) }}</span>
                 <h2 v-if="istNachhilfe(a)">{{ a.titel }}</h2>
                 <dl>
                     <dt>Profilname</dt><dd><span class="profilname">{{ a.profilname }}</span></dd>
+                    <dt>Studium</dt><dd>{{ a.studiengang }}, {{ a.semester }}.&nbsp;Semester</dd>
                     <dt>Fach</dt><dd>{{ a.fach }}</dd>
+                    <dt>Lernformat</dt><dd>{{ a.format.join(' oder ') }}</dd>
                     <dt>Lerndatum</dt><dd>{{ a.datum }}</dd>
                     <dt>Uhrzeit</dt><dd>{{ a.uhrzeit }}</dd>
                     <dt>{{ istNachhilfe(a) ? 'Bietet' : 'Sucht' }}</dt><dd>{{ a.text }}</dd>
@@ -42,21 +86,59 @@
 <script>
     // Beispieldaten. preis: Euro pro Stunde, null = kostenloses gegenseitiges Lernen (ohne Titel)
     const ANZEIGEN = [
-        { id:1, profilname:'Lena', fach:'Statistik', datum:'11.01.2027',
-          uhrzeit:'verhandelbar', text:'Jemanden, der mit mir die Übungsblätter durchgeht.', preis:null },
-        { id:2, titel:'Statistik verständlich erklärt', profilname:'Jonas', fach:'Statistik', datum:'12.01.2027',
-          uhrzeit:'16:00 – 18:00 Uhr', text:'Nachhilfe zu Hypothesentests und Regression.', preis:20 },
-        { id:3, profilname:'Mira', fach:'Wirtschaftsenglisch', datum:'13.01.2027',
-          uhrzeit:'15:00 Uhr', text:'Jemanden, um Präsentationen zu üben.', preis:null },
-        { id:4, titel:'Java von Grund auf', profilname:'Jonas', fach:'Programmierung', datum:'15.01.2027',
-          uhrzeit:'12:00 – 14:00 Uhr', text:'Nachhilfe für den Einstieg in Java.', preis:25 }
+        { id:1, profilname:'Lena', studiengang:'Wirtschaftsinformatik', semester:3, fach:'Statistik',
+          format:['Vor Ort'], datum:'11.01.2027', uhrzeit:'verhandelbar',
+          text:'Jemanden, der mit mir die Übungsblätter durchgeht.', preis:null },
+        { id:2, titel:'Statistik verständlich erklärt', profilname:'Jonas', studiengang:'Informatik (M.Sc.)', semester:2,
+          fach:'Statistik', format:['Online', 'Vor Ort'], datum:'12.01.2027', uhrzeit:'16:00 – 18:00 Uhr',
+          text:'Nachhilfe zu Hypothesentests und Regression.', preis:20 },
+        { id:3, profilname:'Mira', studiengang:'BWL', semester:5, fach:'Wirtschaftsenglisch',
+          format:['Online'], datum:'13.01.2027', uhrzeit:'15:00 Uhr',
+          text:'Jemanden, um Präsentationen zu üben.', preis:null },
+        { id:4, titel:'Java von Grund auf', profilname:'Jonas', studiengang:'Informatik (M.Sc.)', semester:2,
+          fach:'Programmierung', format:['Online'], datum:'15.01.2027', uhrzeit:'12:00 – 14:00 Uhr',
+          text:'Nachhilfe für den Einstieg in Java.', preis:25 },
+        { id:5, profilname:'Sara', studiengang:'BWL', semester:3, fach:'Statistik',
+          format:['Online'], datum:'14.01.2027', uhrzeit:'17:00 Uhr',
+          text:'Jemanden, um Regression und alte Klausuren zu üben.', preis:null }
     ];
 
+    const leereFilter = () => ({ fach:'', format:'', studiengang:'', semester:'' });
+
     Vue.createApp({
-        data: () => ({ anzeigen: ANZEIGEN }),
+        data: () => ({ anzeigen: ANZEIGEN, suchbegriff:'', filter: leereFilter() }),
+        computed: {
+            filterAktiv() { return Object.values(this.filter).some(w => w !== ''); },
+            // Jedes Wort der Suche muss in Fach, Titel oder Beschreibung vorkommen, jeder gesetzte Filter muss passen
+            treffer() {
+                const worte = this.suchbegriff.toLowerCase().split(/\s+/).filter(Boolean);
+                const f = this.filter;
+                return this.anzeigen.filter(a => {
+                    const inhalt = [a.fach, a.titel, a.text].join(' ').toLowerCase();
+                    return worte.every(w => inhalt.includes(w))
+                        && (!f.fach || a.fach === f.fach)
+                        && (!f.format || a.format.includes(f.format))
+                        && (!f.studiengang || a.studiengang === f.studiengang)
+                        && (!f.semester || a.semester === f.semester);
+                });
+            },
+            trefferText() {
+                const n = this.treffer.length;
+                if (n) return n === 1 ? '1 Treffer' : `${n} Treffer`;
+                const begriff = this.suchbegriff.trim();
+                return 'Keine Treffer' + (begriff ? ` für „${begriff}“` : '')
+                    + (this.filterAktiv ? ' mit diesen Filtern. Setze die Filter zurück oder ändere sie.'
+                                        : '. Versuche es mit einem anderen Fach oder Thema.');
+            }
+        },
         methods: {
             istNachhilfe: a => a.preis !== null,
-            angebotsart(a) { return this.istNachhilfe(a) ? `${a.preis} €/h · Nachhilfe` : 'Kostenlos · Lernbuddy'; }
+            angebotsart(a) { return this.istNachhilfe(a) ? `${a.preis} €/h · Nachhilfe` : 'Kostenlos · Lernbuddy'; },
+            auswahl(feld) {
+                return [...new Set(this.anzeigen.map(a => a[feld]))]
+                    .sort((x, y) => String(x).localeCompare(String(y), 'de', { numeric:true }));
+            },
+            zuruecksetzen() { this.filter = leereFilter(); }
         }
     }).mount('#app');
 </script>
