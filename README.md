@@ -26,6 +26,25 @@ Projektzeitraum: 10.12.2026 – 14.01.2027 · Endpräsentation: 14.01.2027
 
 Wir entwickeln einen **Clickdummy**, keine produktive Software.
 
+## App starten
+
+Vue-Frontend (`frontend/`) und Java-Backend (`backend/`) nach der
+[Grundarchitektur](docs/architektur.md). Voraussetzung: Java 21 und Node.js ab 22.12.
+
+```bash
+# Terminal 1: Backend auf Port 8080 (Windows: mvnw.cmd spring-boot:run)
+cd backend
+./mvnw spring-boot:run
+
+# Terminal 2: Frontend
+cd frontend
+npm install
+npm run dev
+```
+
+Danach http://localhost:5173 öffnen. Die Daten liegen nur im Arbeitsspeicher: Nach einem Neustart des
+Backends sind wieder die Demo-Daten da. Backend-Tests: `./mvnw test` im Ordner `backend`.
+
 ## Miro agiles Projekt-Board
 
 <img width="1112" height="824" alt="Entwurf 1" src="https://github.com/user-attachments/assets/16d8a9d5-20ea-4c69-a796-86934934f23d" />
@@ -112,4 +131,6 @@ Eine User Story darf in einen Sprint, wenn:
 | User Stories | [GitHub Issues](https://github.com/cali-cmyk/studybuddy/issues) |
 | Team Canvas, Lean Canvas, Workshop-Ergebnisse | [Miro-Board](https://miro.com/app/board/uXjVEGkFYjs=/) |
 | Personas | [docs/personas](docs/personas/README.md) |
+| Architektur | [docs/architektur.md](docs/architektur.md) |
+| Ursprünglicher Clickdummy (HTML) | [clickdummy](clickdummy) |
 | Kontext für KI-Assistenten | [AGENTS.md](AGENTS.md) |
