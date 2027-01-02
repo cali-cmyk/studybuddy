@@ -68,6 +68,20 @@
             <template v-if="form.teach">
                 <label>Nachhilfe: Fächer und Themen *</label>
                 <tag-input v-model="form.nachhilfe" placeholder="z. B. Statistik: Regression"></tag-input>
+
+                <!-- Story #14: Unterrichtsformat -->
+                <fieldset>
+                    <legend>Unterrichtsformat *</legend>
+                    <label class="check">
+                        <input type="radio" v-model="form.unterrichtsformat" value="Online"> Online
+                    </label>
+                    <label class="check">
+                        <input type="radio" v-model="form.unterrichtsformat" value="Vor Ort"> Vor Ort
+                    </label>
+                    <label class="check">
+                        <input type="radio" v-model="form.unterrichtsformat" value="Beides"> Beides
+                    </label>
+                </fieldset>
             </template>
 
             <label>Interessen</label>
@@ -113,7 +127,7 @@
 
     const leer = () => ({
         foto:'', name:'', hochschule:'', studiengang:'', semester:'',
-        study:true, teach:false, lernfaecher:[], nachhilfe:[], interessen:[], ziele:''
+        study:true, teach:false, lernfaecher:[], nachhilfe:[], unterrichtsformat:'', interessen:[], ziele:''
     });
     const kopie = o => JSON.parse(JSON.stringify(o));
 
@@ -148,8 +162,8 @@
             gruppen() {
                 const p = this.gespeichert;
                 return [
-                    { titel:'Lernfächer', werte: p.study ? p.lernfaecher : [] },
                     { titel:'Bietet Nachhilfe in', werte: p.teach ? p.nachhilfe : [] },
+                    { titel:'Unterrichtsformat', werte: p.teach ? [p.unterrichtsformat] : [] },
                     { titel:'Interessen', werte: p.interessen }
                 ];
             }
@@ -168,9 +182,11 @@
                     !f.semester && 'Bitte Semester wählen.',
                     !f.study && !f.teach && 'Bitte Study oder Teach wählen.',
                     f.study && !f.lernfaecher.length && 'Bitte mindestens ein Lernfach angeben.',
-                    f.teach && !f.nachhilfe.length && 'Bitte mindestens ein Nachhilfefach angeben.'
+                    f.teach && !f.nachhilfe.length && 'Bitte mindestens ein Nachhilfefach angeben.',
+                    f.teach && !f.unterrichtsformat && 'Bitte ein Unterrichtsformat wählen.'
                 ].filter(Boolean);
                 if (this.fehler.length) return;
+                if (!f.teach) f.unterrichtsformat = '';
                 this.gespeichert = kopie(f);
                 this.meldung = 'Profil gespeichert.';
                 this.modus = 'view';
